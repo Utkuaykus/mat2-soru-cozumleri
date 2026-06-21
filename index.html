@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculus II - Detaylı Sınav Soru Çözümleri</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+    
+    <!-- MathJax Config -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+            },
+            startup: {
+                pageReady: () => {
+                    return MathJax.startup.defaultPageReady();
+                }
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+
+    <style>
+        :root {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --accent-primary: #6366f1;
+            --accent-glow: rgba(99, 102, 241, 0.15);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --text-math: #e2e8f0;
+            --border-color: #334155;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            line-height: 1.6;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.1) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.05) 0px, transparent 50%);
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+
+        /* Layout */
+        .app-container {
+            display: flex;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            gap: 30px;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: 280px;
+            position: sticky;
+            top: 40px;
+            height: calc(100vh - 80px);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .brand {
+            padding: 20px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            backdrop-filter: blur(12px);
+            text-align: center;
+        }
+
+        .brand h1 {
+            font-size: 20px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #a5b4fc, #6366f1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 5px;
+        }
+
+        .brand p {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .nav-list {
+            list-style: none;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            backdrop-filter: blur(12px);
+            overflow-y: auto;
+        }
+
+        .nav-item a {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            color: var(--text-muted);
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .nav-item a:hover {
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .nav-item.active a {
+            color: #ffffff;
+            background: var(--accent-primary);
+            box-shadow: 0 4px 12px var(--accent-glow);
+        }
+
+        /* Main Content */
+        .content-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        /* Card styles */
+        .question-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.3);
+            transition: border-color 0.3s ease;
+        }
+
+        .question-card:hover {
+            border-color: #4f46e5;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .question-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #a5b4fc;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .question-badge {
+            background: rgba(99, 102, 241, 0.2);
+            color: #c7d2fe;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .question-body {
+            font-family: 'STIX Two Text', serif;
+            font-size: 17px;
+            color: var(--text-math);
+            margin-bottom: 25px;
+            background: rgba(15, 23, 42, 0.4);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.02);
+        }
+
+        .sub-question {
+            margin-top: 15px;
+            padding-left: 15px;
+            border-left: 2px solid var(--accent-primary);
+        }
+
+        .sub-question p {
+            margin-bottom: 10px;
+        }
+
+        /* Collapsible Solution Box */
+        .solution-wrapper {
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            overflow: hidden;
+            background: rgba(15, 23, 42, 0.6);
+        }
+
+        .solution-trigger {
+            width: 100%;
+            padding: 16px 20px;
+            background: rgba(255, 255, 255, 0.02);
+            border: none;
+            color: var(--text-main);
+            font-weight: 700;
+            font-size: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: background 0.2s ease;
+            text-align: left;
+        }
+
+        .solution-trigger:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .solution-trigger::after {
+            content: '▼';
+            font-size: 10px;
+            color: var(--text-muted);
+            transition: transform 0.3s ease;
+        }
+
+        .solution-wrapper.active .solution-trigger::after {
+            transform: rotate(180deg);
+            color: var(--accent-primary);
+        }
+
+        .solution-content {
+            display: none;
+            padding: 25px;
+            border-top: 1px solid var(--border-color);
+            animation: slideDown 0.3s ease-out forwards;
+        }
+
+        .solution-wrapper.active .solution-content {
+            display: block;
+        }
+
+        /* Step details */
+        .step-block {
+            margin-bottom: 25px;
+            position: relative;
+            padding-left: 20px;
+            border-left: 2px solid #3b82f6;
+        }
+
+        .step-block:last-child {
+            margin-bottom: 0;
+        }
+
+        .step-block.success-step {
+            border-left-color: var(--success-color);
+        }
+
+        .step-block.warning-step {
+            border-left-color: var(--warning-color);
+        }
+
+        .step-title {
+            font-size: 14px;
+            font-weight: 800;
+            color: #93c5fd;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .step-block.success-step .step-title {
+            color: #6ee7b7;
+        }
+
+        .step-desc {
+            font-size: 15px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .math-box {
+            font-family: 'STIX Two Text', serif;
+            font-size: 17px;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            margin-bottom: 12px;
+            overflow-x: auto;
+        }
+
+        /* Visuals & Diagrams */
+        .visual-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 20px 0;
+            background: rgba(255, 255, 255, 0.01);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            padding: 10px;
+        }
+
+        .visual-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+            transition: transform 0.3s ease;
+        }
+
+        .visual-container img:hover {
+            transform: scale(1.02);
+        }
+
+        .badge-final-answer {
+            display: inline-block;
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+            font-size: 15px;
+            font-weight: 700;
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            margin-top: 10px;
+        }
+
+        .alert-box {
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 12px;
+        }
+
+        .alert-icon {
+            font-size: 20px;
+            line-height: 1;
+        }
+
+        .alert-content h5 {
+            color: #fbbf24;
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .alert-content p {
+            font-size: 13px;
+            color: #cbd5e1;
+            line-height: 1.5;
+        }
+
+        /* Animations */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .app-container {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: static;
+            }
+            .nav-list {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+            .nav-item {
+                flex: 1 1 calc(33% - 10px);
+                min-width: 120px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .nav-item {
+                flex: 1 1 100%;
+            }
+            .question-card {
+                padding: 20px;
+            }
+            .card-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <h1>MAT2 ÇÖZÜMLERİ</h1>
+                <p>Calculus II Sınav Soru Çözüm Kılavuzu</p>
+            </div>
+            <ul class="nav-list">
+                <li class="nav-item active" data-target="soru1"><a href="#soru1">Soru 1: Ardışık İntegraller</a></li>
+                <li class="nav-item" data-target="soru2"><a href="#soru2">Soru 2: Çift Katlı İntegraller</a></li>
+                <li class="nav-item" data-target="soru3"><a href="#soru3">Soru 3: Logaritmik/Üstel Limitli</a></li>
+                <li class="nav-item" data-target="soru4"><a href="#soru4">Soru 4: Sıra Değiştirme</a></li>
+                <li class="nav-item" data-target="soru5"><a href="#soru5">Soru 5: Bölge Çizip Hesaplama</a></li>
+                <li class="nav-item" data-target="soru6"><a href="#soru6">Soru 6: Kutupsal Dönüşüm</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="content-area">
+
+            <!-- SORU 1 -->
+            <article class="question-card" id="soru1">
+                <div class="card-header">
+                    <h2 class="question-title">Soru 1</h2>
+                    <span class="question-badge">Ardışık İntegraller</span>
+                </div>
+                <div class="question-body">
+                    <p>Aşağıdaki ardışık integralleri hesaplayın.</p>
+                    <div class="sub-question">
+                        <p><strong>a)</strong> \(\displaystyle\int_1^4 \int_0^2 (x + \sqrt{y})\,dx\,dy\)</p>
+                        <p><strong>b)</strong> \(\displaystyle\int_1^{\pi/2} \int_0^{\pi/2} \sin(x + y)\,dy\,dx\)</p>
+                    </div>
+                </div>
+
+                <div class="solution-wrapper">
+                    <button class="solution-trigger">Çözümü Göster / Gizle</button>
+                    <div class="solution-content">
+                        
+                        <!-- 1(a) -->
+                        <div class="step-block">
+                            <span class="step-title">a) Şıkkı Çözümü</span>
+                            <p class="step-desc">Ardışık integrallerde önce içteki integral, ardından dıştaki integral hesaplanır.</p>
+                            
+                            <div class="step-block success-step">
+                                <span class="step-title">Adım 1: İç İntegral (\(x\)'e göre)</span>
+                                <p class="step-desc">\(y\) değişkenini sabit kabul ederek \(x\)'e göre integral alırız:</p>
+                                <div class="math-box">
+                                    \[ \int_0^2 (x + \sqrt{y})\,dx = \left[ \frac{x^2}{2} + x\sqrt{y} \right]_{x=0}^{x=2} \]
+                                </div>
+                                <p class="step-desc">Sınırları yerleştirelim:</p>
+                                <div class="math-box">
+                                    \[ = \left( \frac{2^2}{2} + 2\sqrt{y} \right) - \left( 0 + 0 \right) = 2 + 2\sqrt{y} \]
+                                </div>
+                            </div>
+
+                            <div class="step-block success-step">
+                                <span class="step-title">Adım 2: Dış İntegral (\(y\)'ye göre)</span>
+                                <p class="step-desc">İç integralin sonucunu dış integralde yerine koyup \(y\)'ye göre entegre ederiz:</p>
+                                <div class="math-box">
+                                    \[ \int_1^4 (2 + 2\sqrt{y})\,dy = \int_1^4 (2 + 2y^{1/2})\,dy = \left[ 2y + 2 \cdot \frac{2}{3}y^{3/2} \right]_1^4 \]
+                                    \[ = \left[ 2y + \frac{4}{3}y\sqrt{y} \right]_1^4 \]
+                                </div>
+                                <p class="step-desc">Üst sınır (\(y=4\)) ve alt sınır (\(y=1\)) değerlerini koyalım:</p>
+                                <div class="math-box">
+                                    \[ \text{Üst Sınır (4): } 2(4) + \frac{4}{3}(4\sqrt{4}) = 8 + \frac{32}{3} = \frac{56}{3} \]
+                                    \[ \text{Alt Sınır (1): } 2(1) + \frac{4}{3}(1\sqrt{1}) = 2 + \frac{4}{3} = \frac{10}{3} \]
+                                </div>
+                                <p class="step-desc">Sonuçları çıkaralım:</p>
+                                <div class="math-box">
+                                    \[ I_a = \frac{56}{3} - \frac{10}{3} = \frac{46}{3} \]
+                                </div>
+                                <span class="badge-final-answer">a Şıkkı Cevabı: \(\frac{46}{3}\)</span>
+                            </div>
+                        </div>
+
+                        <!-- 1(b) -->
+                        <div class="step-block" style="margin-top: 30px; border-left-color: var(--accent-primary);">
+                            <span class="step-title">b) Şıkkı Çözümü</span>
+                            
+                            <div class="step-block success-step">
+                                <span class="step-title">Adım 1: İç İntegral (\(y\)'ye göre)</span>
+                                <p class="step-desc">\(x\) sabit tutularak \(y\)'ye göre integral alınır:</p>
+                                <div class="math-box">
+                                    \[ \int_0^{\pi/2} \sin(x + y)\,dy = \left[ -\cos(x + y) \right]_{y=0}^{y=\pi/2} \]
+                                </div>
+                                <p class="step-desc">Sınırları yerleştirelim:</p>
+                                <div class="math-box">
+                                    \[ = -\cos\left(x + \frac{\pi}{2}\right) - (-\cos(x)) \]
+                                </div>
+                                <p class="step-desc">Trigonometrik dönüşüm özdeşliği: \(-\cos(x + \pi/2) = \sin x\)</p>
+                                <div class="math-box">
+                                    \[ = \sin x + \cos x \]
+                                </div>
+                            </div>
+
+                            <div class="step-block success-step">
+                                <span class="step-title">Adım 2: Dış İntegral (\(x\)'e göre)</span>
+                                <p class="step-desc">Şimdi \(x\)'e göre integrali çözebiliriz (dikkat: dış sınır \(1\)'den \(\pi/2\)'ye kadardır):</p>
+                                <div class="math-box">
+                                    \[ \int_1^{\pi/2} (\sin x + \cos x)\,dx = \left[ -\cos x + \sin x \right]_1^{\pi/2} \]
+                                </div>
+                                <p class="step-desc">Sınırları yerleştirelim:</p>
+                                <div class="math-box">
+                                    \[ \text{Üst sınır (\(\pi/2\)): } -\cos\left(\frac{\pi}{2}\right) + \sin\left(\frac{\pi}{2}\right) = 0 + 1 = 1 \]
+                                    \[ \text{Alt sınır (1): } -\cos(1) + \sin(1) \]
+                                </div>
+                                <p class="step-desc">Sonuç:</p>
+                                <div class="math-box">
+                                    \[ I_b = 1 - (-\cos 1 + \sin 1) = 1 + \cos 1 - \sin 1 \]
+                                </div>
+                                <span class="badge-final-answer">b Şıkkı Cevabı: \(1 + \cos 1 - \sin 1\)</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </article>
+
+            <!-- SORU 2 -->
+            <article class="question-card" id="soru2">
+                <div class="card-header">
+                    <h2 class="question-title">Soru 2</h2>
+                    <span class="question-badge">Çift Katlı İntegraller</span>
+                </div>
+                <div class="question-body">
+                    <p>Aşağıdaki çift katlı integralleri hesaplayın.</p>
+                    <div class="sub-question">
+                        <p><strong>a)</strong> \(\displaystyle\iint_R \frac{xy^2}{x^2 + 1}\,dA\),&emsp;burada \(R = \{(x,y) : 0 \le x \le 1,\; -3 \le y \le 3\}\)</p>
+                        <p><strong>b)</strong> \(\displaystyle\iint_R x\sin(x+y)\,dA\),&emsp;burada \(R = [0, \pi/6] \times [0, \pi/3]\)</p>
+                    </div>
+                </div>
+
+                <div class="solution-wrapper">
+                    <button class="solution-trigger">Çözümü Göster / Gizle</button>
+                    <div class="solution-content">
+                        
+                        <!-- 2(a) -->
+                        <div class="step-block">
+                            <span class="step-title">a) Şıkkı Çözümü</span>
+                            
+                            <div class="step-block success-step">
+                                <span class="step-title">Adım 1: İntegrali Değişkenlerine Ayırma</span>
+                                <p class="step-desc">Bölge \(R\) bir dikdörtgen olduğu için sınır değerleri sabittir. İntegral içindeki fonksiyon \(f(x,y) = g(x) \cdot h(y)\) formatında ayrılabildiği için iki ayrı tek katlı integralin çarpımı şeklinde yazabiliriz:</p>
+                                <div class="math-box">
+                                    \[ \iint_R \frac{xy^2}{x^2+1}\,dA = \left( \int_0^1 \frac{x}{x^2 + 1}\,dx \right) \cdot \left( \int_{-3}^3 y^2\,dy \right) \]
+                                </div>
+                            </div>
+
+                            <div class="step-block success-step">
+                                <span class="step-title">Adım 2: \(x\)-İntegrali Hesabı</span>
+                                <p class="step-desc">\(u = x^2 + 1 \implies du = 2x\,dx \implies x\,dx = \frac{du}{2}\) dönüşümü yapalım:</p>
+                                <div class="math-box">
+                                    \[ \int_0^1 \frac{x}{x^2 + 1}\,dx = \frac{1}{2} \int_1^2 \frac{1}{u}\,du = \frac{1}{2} \left[ \ln|u| \right]_1^2 = \frac{1}{2} (\ln 2 - \ln 1) = \frac{1}{2}\ln 2 \]
+                                </div>
+                            </div>
+
+                            <div class="step-block success-step">
+                                <span class="step-title">Adım 3: \(y\)-İntegrali Hesabı</span>
+                                <p class="step-desc">Teke tek integral hesabı yapalım:</p>
+                                <div class="math-box">
+                                    \[ \int_{-3}^3 y^2\,dy = \left[ \frac{y^3}{3} \right]_{-3}^3 = \frac{3^3}{3} - \frac{(-3)^3}{3} = 9 - (-9) = 18 \]
+                                </div>
+                            </div>
+
+                            <div class="step-block success-step">
+                                <span class="step-title">Adım 4: Değerleri Çarpma</span>
+                                <div class="math-box">
+                                    \[ I_a = \left(\frac{1}{2}\ln 2\right) \cdot 18 = 9\ln 2 \]
+                                </div>
+                                <span class="badge-final-answer">a Şıkkı Cevabı: \(9\ln 2\)</span>
+                            </div>
+                        </div>
+
+                        <!-- 2(b) -->
+                        <div class="step-block" style="margin-top: 30px; border-left-color: var(--accent-primary);">
+                            <span class="step-title">b) Şıkkı Çözümü</span>
+                            
+                            <div class="step-block success-step">
+                                <span class="step-title">Adım 1: İntegrali Kurma</span>
+                                <p class="step-desc">Burada dikdörtgensel sınırları yerleştirerek ardışık integral formunda yazarız. Önce \(y\)'ye göre integral alalım:</p>
+                                <div class="math-box">
+                                    \[ \int_0^{\pi/6} \int_0^{\pi/3} x\sin(x+y)\,dy\,dx \]
+                                </div>
+                            </div>
+
+                            <div class="step-block success-step">
+                                <span class="step-title">Adım 2: İç İntegral (\(y\)'ye göre)</span>
+                                <div class="math-box">
+                                    \[ \int_0^{\pi/3} x\sin(x+y)\,dy = x \left[ -\cos(x+y) \right]_{y=0}^{y=\pi/3} \]
+                                    \[ = x \left( -\cos(x + \frac{\pi}{3}) - (-\cos(x)) \right) = x\cos x - x\cos(x + \frac{\pi}{3}) \]
+                                </div>
+                            </div>
+
+                            <div class="step-block success-step">
+                                <span class="step-title">Adım 3: Dış İntegral (\(x\)'e göre)</span>
+                                <p class="step-desc">Kısmi integrasyon formülü uygulayacağız: \(\int u\,dv = uv - \int v\,du\).</p>
+                                <p class="step-desc">Genel formül: \(\int x\cos(x+c)\,dx = x\sin(x+c) + \cos(x+c)\)</p>
+                                <p class="step-desc">Şimdi iki parça için sınırları uygulayalım:</p>
+                                <div class="math-box">
+                                    \[ \text{1. Parça } (c=0): \left[ x\sin x + \cos x \right]_0^{\pi/6} = \left(\frac{\pi}{6}\sin\frac{\pi}{6} + \cos\frac{\pi}{6}\right) - (0 + \cos 0) \]
+                                    \[ = \frac{\pi}{6}\left(\frac{1}{2}\right) + \frac{\sqrt{3}}{2} - 1 = \frac{\pi}{12} + \frac{\sqrt{3}}{2} - 1 \]
+                                </div>
+                                <div class="math-box">
+                                    \[ \text{2. Parça } (c=\pi/3): \left[ x\sin(x+\frac{\pi}{3}) + \cos(x+\frac{\pi}{3}) \right]_0^{\pi/6} \]
+                                    \[ = \left( \frac{\pi}{6}\sin\frac{\pi}{2} + \cos\frac{\pi}{2} \right) - \left( 0 + \cos\frac{\pi}{3} \right) = \frac{\pi}{6}(1) + 0 - \frac{1}{2} = \frac{\pi}{6} - \frac{1}{2} \]
+                                </div>
+                            </div>
+
+                            <div class="step-block success-step">
+                                <span class="step-title">Adım 4: Parçaları Çıkarma</span>
+                                <div class="math-box">
+                                    \[ I_b = \left( \frac{\pi}{12} + \frac{\sqrt{3}}{2} - 1 \right) - \left( \frac{\pi}{6} - \frac{1}{2} \right) \]
+                                    \[ = -\frac{\pi}{12} + \frac{\sqrt{3}}{2} - \frac{1}{2} = \frac{\sqrt{3} - 1}{2} - \frac{\pi}{12} \]
+                                </div>
+                                <span class="badge-final-answer">b Şıkkı Cevabı: \(\frac{\sqrt{3} - 1}{2} - \frac{\pi}{12}\)</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </article>
+
+            <!-- SORU 3 -->
+            <article class="question-card" id="soru3">
+                <div class="card-header">
+                    <h2 class="question-title">Soru 3</h2>
+                    <span class="question-badge">Ardışık İntegral</span>
+                </div>
+                <div class="question-body">
+                    <p>Aşağıdaki ardışık integrali hesaplayın.</p>
+                    <div class="math-box">
+                        \[ \int_0^1 \int_y^{e^y} \sqrt{x}\,dx\,dy \]
+                    </div>
+                </div>
+
+                <div class="solution-wrapper">
+                    <button class="solution-trigger">Çözümü Göster / Gizle</button>
+                    <div class="solution-content">
+                        
+                        <div class="step-block success-step">
+                            <span class="step-title">Adım 1: İç İntegral (\(x\)'e göre)</span>
+                            <p class="step-desc">\(x^{1/2}\) ifadesinin integralini alıyoruz:</p>
+                            <div class="math-box">
+                                \[ \int_y^{e^y} x^{1/2}\,dx = \left[ \frac{2}{3}x^{3/2} \right]_{x=y}^{x=e^y} = \frac{2}{3} \left( (e^y)^{3/2} - y^{3/2} \right) = \frac{2}{3}\left( e^{3y/2} - y^{3/2} \right) \]
+                            </div>
+                        </div>
+
+                        <div class="step-block success-step">
+                            <span class="step-title">Adım 2: Dış İntegral (\(y\)'ye göre)</span>
+                            <p class="step-desc">Bulduğumuz fonksiyonu \(0\)'dan \(1\)'e entegre edelim:</p>
+                            <div class="math-box">
+                                \[ \int_0^1 \frac{2}{3}\left( e^{3y/2} - y^{3/2} \right)\,dy = \frac{2}{3} \left[ \frac{e^{3y/2}}{3/2} - \frac{y^{5/2}}{5/2} \right]_0^1 \]
+                                \[ = \frac{2}{3} \left[ \frac{2}{3}e^{3y/2} - \frac{2}{5}y^{5/2} \right]_0^1 \]
+                            </div>
+                            <p class="step-desc">Sınır değerlerini yerleştirelim:</p>
+                            <div class="math-box">
+                                \[ \text{Üst Sınır (1): } \frac{2}{3} \left( \frac{2}{3}e^{3/2} - \frac{2}{5}(1) \right) = \frac{4}{9}e^{3/2} - \frac{4}{15} \]
+                                \[ \text{Alt Sınır (0): } \frac{2}{3} \left( \frac{2}{3}e^0 - 0 \right) = \frac{4}{9} \]
+                            </div>
+                        </div>
+
+                        <div class="step-block success-step">
+                            <span class="step-title">Adım 3: Sonucun Hesaplanması</span>
+                            <div class="math-box">
+                                \[ I = \left( \frac{4}{9}e^{3/2} - \frac{4}{15} \right) - \frac{4}{9} = \frac{4}{9}e^{3/2} - \left( \frac{4}{15} + \frac{4}{9} \right) \]
+                                \[ \text{Payda eşitleme (45'te): } \frac{4}{15} + \frac{4}{9} = \frac{12}{45} + \frac{20}{45} = \frac{32}{45} \]
+                                \[ I = \frac{4}{9}e^{3/2} - \frac{32}{45} \]
+                            </div>
+                            <span class="badge-final-answer">Cevap: \(\frac{4}{9}e^{3/2} - \frac{32}{45}\) (veya \(\frac{4}{9}e\sqrt{e} - \frac{32}{45}\))</span>
+                        </div>
+
+                    </div>
+                </div>
+            </article>
+
+            <!-- SORU 4 -->
+            <article class="question-card" id="soru4">
+                <div class="card-header">
+                    <h2 class="question-title">Soru 4</h2>
+                    <span class="question-badge">Sıra Değiştirme</span>
+                </div>
+                <div class="question-body">
+                    <p>Aşağıdaki sorular için integral alınan bölgeyi çizin, integral alma sırasını değiştirin.</p>
+                    <div class="sub-question">
+                        <p><strong>a)</strong> \(\displaystyle\int_1^2 \int_0^{\ln x} f(x,y)\,dy\,dx\)</p>
+                        <p><strong>b)</strong> \(\displaystyle\int_0^1 \int_{y^2}^{2-y} f(x,y)\,dx\,dy\)</p>
+                    </div>
+                </div>
+
+                <div class="solution-wrapper">
+                    <button class="solution-trigger">Çözümü Göster / Gizle</button>
+                    <div class="solution-content">
+                        
+                        <!-- 4(a) -->
+                        <div class="step-block">
+                            <span class="step-title">a) Şıkkı Çözümü</span>
+                            
+                            <div class="step-block success-step">
+                                <span class="step-title">Adım 1: İntegrasyon Bölgesi Analizi</span>
+                                <p class="step-desc">Verilen sınırlar: \(1 \le x \le 2\) ve \(0 \le y \le \ln x\).</p>
+                                <p class="step-desc">Bu bölge alttan \(y=0\) doğrusu (x-ekseni), üstten \(y=\ln x\) eğrisi, soldan \(x=1\) ve sağdan \(x=2\) ile sınırlıdır.</p>
+                                <div class="visual-container">
+                                    <img src="images/soru4a_bolge.png" alt="Soru 4a Bölgesi">
+                                </div>
+                            </div>
+
+                            <div class="step-block success-step">
+                                <span class="step-title">Adım 2: Sınırları Tersine Çevirme (\(dx\,dy\) sırası)</span>
+                                <p class="step-desc">Sırayı değiştirmek için sınır fonksiyonunu \(x\) cinsinden yazarız:</p>
+                                <div class="math-box">
+                                    \[ y = \ln x \implies x = e^y \]
+                                </div>
+                                <p class="step-desc">Şimdi \(y\) değişkeninin toplam sınır aralığını bulalım:</p>
+                                <div class="math-box">
+                                    \[ x = 1 \implies y = \ln(1) = 0 \]
+                                    \[ x = 2 \implies y = \ln(2) \]
+                                </div>
+                                <p class="step-desc">Herhangi bir sabit \(y\) seviyesinde yatay bir çizgi çektiğimizde, \(x\) değeri solda \(x = e^y\) eğrisinden başlar ve sağda sabit \(x = 2\) doğrusuna kadar gider. Böylece sınırlar:</p>
+                                <div class="math-box">
+                                    \[ \int_0^{\ln 2} \int_{e^y}^2 f(x,y)\,dx\,dy \]
+                                </div>
+                                <span class="badge-final-answer">a Şıkkı Sıra Değişimi Sonucu: \(\displaystyle\int_0^{\ln 2} \int_{e^y}^2 f(x,y)\,dx\,dy\)</span>
+                            </div>
+                        </div>
+
+                        <!-- 4(b) -->
+                        <div class="step-block" style="margin-top: 30px; border-left-color: var(--accent-primary);">
+                            <span class="step-title">b) Şıkkı Çözümü</span>
+                            
+                            <div class="step-block success-step">
+                                <span class="step-title">Adım 1: İntegrasyon Bölgesi Analizi</span>
+                                <p class="step-desc">Verilen sınırlar: \(0 \le y \le 1\) ve \(y^2 \le x \le 2-y\).</p>
+                                <p class="step-desc">Bölge soldan \(x = y^2\) (sağa açılan parabol), sağdan \(x = 2-y\) (doğru) ve alttan \(y=0\) ile sınırlıdır. Kesişim noktaları: \(y^2 = 2-y \implies y^2+y-2 = 0 \implies (y+2)(y-1)=0 \implies y=1\) (Çünkü \(y \ge 0\)). Kesişim noktası \((1,1)\)'dir.</p>
+                                <div class="visual-container">
+                                    <img src="images/soru4b_bolge.png" alt="Soru 4b Bölgesi">
+                                </div>
+                            </div>
+
+                            <div class="step-block success-step">
+                                <span class="step-title">Adım 2: Bölgelere Ayırarak Entegre Etme (\(dy\,dx\) sırası)</span>
+                                <p class="step-desc">Dış değişkeni \(x\) yaptığımızda, bölgenin üst sınır eğrisi \(x = 1\) noktasında şekil değiştirdiği için bölgeyi ikiye bölmeliyiz (Fubini Teoremi):</p>
+                                <p class="step-desc"><strong>1. Bölge (\(0 \le x \le 1\)):</strong> Sınırlar alttan \(y = 0\)'dan üstteki parabol sınırına (\(x = y^2 \implies y = \sqrt{x}\)) kadardır.</p>
+                                <div class="math-box">
+                                    \[ \int_0^1 \int_0^{\sqrt{x}} f(x,y)\,dy\,dx \]
+                                </div>
+                                <p class="step-desc"><strong>2. Bölge (\(1 \le x \le 2\)):</strong> Sınırlar alttan \(y = 0\)'dan üstteki doğru sınırına (\(x = 2-y \implies y = 2-x\)) kadardır.</p>
+                                <div class="math-box">
+                                    \[ \int_1^2 \int_0^{2-x} f(x,y)\,dy\,dx \]
+                                </div>
+                            </div>
+
+                            <div class="step-block success-step">
+                                <span class="step-title">Adım 3: İki İntegralin Toplamı</span>
+                                <div class="math-box">
+                                    \[ \int_0^1 \int_0^{\sqrt{x}} f(x,y)\,dy\,dx + \int_1^2 \int_0^{2-x} f(x,y)\,dy\,dx \]
+                                </div>
+                                <span class="badge-final-answer">b Şıkkı Sıra Değişimi Sonucu: \(\displaystyle\int_0^1 \int_0^{\sqrt{x}} f(x,y)\,dy\,dx + \int_1^2 \int_0^{2-x} f(x,y)\,dy\,dx\)</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </article>
+
+            <!-- SORU 5 -->
+            <article class="question-card" id="soru5">
+                <div class="card-header">
+                    <h2 class="question-title">Soru 5</h2>
+                    <span class="question-badge">Bölge Çizip Hesaplama</span>
+                </div>
+                <div class="question-body">
+                    <p>Aşağıdaki sorular için integral alınan bölgeyi çizin, integrali hesaplayın.</p>
+                    <div class="sub-question">
+                        <p><strong>a)</strong> \(\displaystyle\int_0^\pi \int_x^\pi \frac{\sin y}{y}\,dy\,dx\)</p>
+                        <p><strong>b)</strong> \(\displaystyle\int_0^3 \int_{\sqrt{y/3}}^1 e^{y^3}\,dx\,dy\) <span style="color:#f59e0b; font-size:13px; font-weight:bold;">(Yazım Hatalı Soru)</span></p>
+                    </div>
+                </div>
+
+                <div class="solution-wrapper">
+                    <button class="solution-trigger">Çözümü Göster / Gizle</button>
+                    <div class="solution-content">
+                        
+                        <!-- 5(a) -->
+                        <div class="step-block">
+                            <span class="step-title">a) Şıkkı Çözümü</span>
+                            
+                            <div class="step-block success-step">
+                                <span class="step-title">Adım 1: Bölgenin Belirlenmesi ve Sıra Değişimi</span>
+                                <p class="step-desc">Mevcut sınırlar: \(0 \le x \le \pi\) ve \(x \le y \le \pi\).</p>
+                                <p class="step-desc">Bu bölge, \(y=x\) doğrusunun üstünde, \(y=\pi\) doğrusunun altında ve y-ekseninin sağındadır. Eğrinin resmi aşağıdadır:</p>
+                                <div class="visual-container">
+                                    <img src="images/soru5a_bolge.png" alt="Soru 5a Bölgesi">
+                                </div>
+                                <p class="step-desc">Fonksiyon \(\frac{\sin y}{y}\)'nin \(y\)'ye göre analitik integrali yoktur. Bu yüzden integral alma sırasını değiştirmeliyiz. Sırayı \(dx\,dy\) yaptığımızda:</p>
+                                <div class="math-box">
+                                    \[ 0 \le y \le \pi \quad \text{ve} \quad 0 \le x \le y \]
+                                </div>
+                            </div>
+
+                            <div class="step-block success-step">
+                                <span class="step-title">Adım 2: Dönüştürülen İntegralin Hesabı</span>
+                                <div class="math-box">
+                                    \[ \int_0^\pi \int_0^y \frac{\sin y}{y}\,dx\,dy = \int_0^\pi \frac{\sin y}{y} \left( \int_0^y 1\,dx \right)\,dy \]
+                                    \[ = \int_0^\pi \frac{\sin y}{y} [x]_0^y\,dy = \int_0^\pi \frac{\sin y}{y} \cdot y\,dy = \int_0^\pi \sin y\,dy \]
+                                    \[ = \left[ -\cos y \right]_0^\pi = -\cos\pi - (-\cos 0) = -(-1) - (-1) = 2 \]
+                                </div>
+                                <span class="badge-final-answer">a Şıkkı Sonucu: 2</span>
+                            </div>
+                        </div>
+
+                        <!-- 5(b) -->
+                        <div class="step-block" style="margin-top: 30px; border-left-color: var(--accent-primary);">
+                            <span class="step-title">b) Şıkkı Çözümü</span>
+                            
+                            <div class="alert-box">
+                                <span class="alert-icon">⚠️</span>
+                                <div class="alert-content">
+                                    <h5>Sınav Sorusunda Kritik Baskı Hatası</h5>
+                                    <p>Sorunun kağıdındaki orijinal halinde <b>\(e^{y^3}\)</b> yazmaktadır. Ancak, bu haliyle integral alınamaz çünkü \(x\)'e göre integral aldığımızda geriye kalan \(\int 3x^2 e^{y^3} dx\) gibi bir ifade kalmaz, y integrali \(\int e^{y^3}\) şeklinde çözülemez kalır. Matematiksel olarak çözülebilmesi için Thomas/Stewart Calculus kitaplarındaki orijinal soru gibi ifadenin <b>\(e^{x^3}\)</b> olması gerekir. Çözüm bu düzeltmeye göre yapılmıştır.</p>
+                                </div>
+                            </div>
+
+                            <div class="step-block success-step">
+                                <span class="step-title">Adım 1: Bölgenin Belirlenmesi</span>
+                                <p class="step-desc">Düzeltilmiş integral: \(\displaystyle\int_0^3 \int_{\sqrt{y/3}}^1 e^{x^3}\,dx\,dy\)</p>
+                                <p class="step-desc">Sınırlar: \(0 \le y \le 3\) ve \(\sqrt{y/3} \le x \le 1\).</p>
+                                <p class="step-desc">Sol sınır: \(x = \sqrt{y/3} \implies x^2 = y/3 \implies y = 3x^2\). Sağ sınır: \(x = 1\).</p>
+                                <div class="visual-container">
+                                    <img src="images/soru5b_bolge.png" alt="Soru 5b Bölgesi">
+                                </div>
+                            </div>
+
+                            <div class="step-block success-step">
+                                <span class="step-title">Adım 2: Sıra Değişimi (\(dy\,dx\) sırası)</span>
+                                <p class="step-desc">Sırayı tersine çevirdiğimizde:</p>
+                                <p class="step-desc">\(x\) sınırları: \(0 \le x \le 1\). \(y\) sınırları: Alttan \(y = 0\) doğrusundan üstteki parabol sınırına (\(y = 3x^2\)) kadardır.</p>
+                                <div class="math-box">
+                                    \[ \int_0^1 \int_0^{3x^2} e^{x^3}\,dy\,dx \]
+                                </div>
+                            </div>
+
+                            <div class="step-block success-step">
+                                <span class="step-title">Adım 3: İntegral Hesabı</span>
+                                <div class="math-box">
+                                    \[ \int_0^1 e^{x^3} \left( \int_0^{3x^2} dy \right)\,dx = \int_0^1 3x^2 e^{x^3}\,dx \]
+                                </div>
+                                <p class="step-desc">Değişken Dönüşümü: \(u = x^3 \implies du = 3x^2\,dx\). Sınırlar: \(x=0 \implies u=0\), \(x=1 \implies u=1\).</p>
+                                <div class="math-box">
+                                    \[ = \int_0^1 e^u\,du = \left[ e^u \right]_0^1 = e^1 - e^0 = e - 1 \]
+                                </div>
+                                <span class="badge-final-answer">b Şıkkı Düzeltilmiş Sonucu: \(e - 1\)</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </article>
+
+            <!-- SORU 6 -->
+            <article class="question-card" id="soru6">
+                <div class="card-header">
+                    <h2 class="question-title">Soru 6</h2>
+                    <span class="question-badge">Kutupsal Koordinatlar</span>
+                </div>
+                <div class="question-body">
+                    <p>Aşağıdaki integralleri kutupsal koordinatlara çevirerek hesaplayın.</p>
+                    <div class="sub-question">
+                        <p><strong>a)</strong> \(\displaystyle\int_0^1 \int_0^{\sqrt{1-x^2}} e^{x^2+y^2}\,dy\,dx\)</p>
+                        <p><strong>b)</strong> \(\displaystyle\int_0^2 \int_{-\sqrt{4-y^2}}^{\sqrt{4-y^2}} x^2y^2\,dx\,dy\)</p>
+                    </div>
+                </div>
+
+                <div class="solution-wrapper">
+                    <button class="solution-trigger">Çözümü Göster / Gizle</button>
+                    <div class="solution-content">
+                        
+                        <!-- 6(a) -->
+                        <div class="step-block">
+                            <span class="step-title">a) Şıkkı Çözümü</span>
+                            
+                            <div class="step-block success-step">
+                                <span class="step-title">Adım 1: Kutupsal Dönüşüm Kuralları ve Sınırlar</span>
+                                <p class="step-desc">Sınırlar: \(0 \le x \le 1\) ve \(0 \le y \le \sqrt{1-x^2}\).</p>
+                                <p class="step-desc">Bu sınırlar, birinci çeyrekteki \(x^2 + y^2 \le 1\) birim çember dilimidir.</p>
+                                <div class="visual-container">
+                                    <img src="images/soru6a_bolge.png" alt="Soru 6a Bölgesi">
+                                </div>
+                                <p class="step-desc">Kutupsal dönüşüm kuralları: \(x = r\cos\theta\), \(y = r\sin\theta\), \(dy\,dx = r\,dr\,d\theta\), \(x^2+y^2 = r^2\).</p>
+                                <p class="step-desc">Yeni sınırlar: \(r \in [0, 1]\) ve \(\theta \in [0, \pi/2]\).</p>
+                                <div class="math-box">
+                                    \[ \int_0^{\pi/2} \int_0^1 e^{r^2} \cdot r\,dr\,d\theta \]
+                                </div>
+                            </div>
+
+                            <div class="step-block success-step">
+                                <span class="step-title">Adım 2: İntegral Hesabı</span>
+                                <p class="step-desc">İç integralde değişken dönüşümü yapalım: \(u = r^2 \implies du = 2r\,dr \implies r\,dr = \frac{du}{2}\):</p>
+                                <div class="math-box">
+                                    \[ \int_0^1 e^{r^2} r\,dr = \int_0^1 e^u \frac{du}{2} = \frac{1}{2} \left[ e^u \right]_0^1 = \frac{e - 1}{2} \]
+                                </div>
+                                <p class="step-desc">Şimdi dış integrali alalım:</p>
+                                <div class="math-box">
+                                    \[ \int_0^{\pi/2} \frac{e-1}{2}\,d\theta = \frac{e-1}{2} [\theta]_0^{\pi/2} = \frac{\pi(e-1)}{4} \]
+                                </div>
+                                <span class="badge-final-answer">a Şıkkı Cevabı: \(\frac{\pi(e - 1)}{4}\)</span>
+                            </div>
+                        </div>
+
+                        <!-- 6(b) -->
+                        <div class="step-block" style="margin-top: 30px; border-left-color: var(--accent-primary);">
+                            <span class="step-title">b) Şıkkı Çözümü</span>
+                            
+                            <div class="step-block success-step">
+                                <span class="step-title">Adım 1: Kutupsal Dönüşüm ve Sınırlar</span>
+                                <p class="step-desc">Sınırlar: \(0 \le y \le 2\) ve \(-\sqrt{4-y^2} \le x \le \sqrt{4-y^2}\).</p>
+                                <p class="step-desc">Bu sınırlar, \(x^2 + y^2 \le 4\) yarıçapı \(2\) olan üst yarım disk bölgesidir (\(y \ge 0\)).</p>
+                                <div class="visual-container">
+                                    <img src="images/soru6b_bolge.png" alt="Soru 6b Bölgesi">
+                                </div>
+                                <p class="step-desc">Kutupsal koordinat sınırları: \(r \in [0, 2]\) ve \(\theta \in [0, \pi]\).</p>
+                                <p class="step-desc">Fonksiyon: \(x^2y^2 = (r\cos\theta)^2(r\sin\theta)^2 = r^4\cos^2\theta\sin^2\theta\)</p>
+                                <p class="step-desc">İntegral ifadesi:</p>
+                                <div class="math-box">
+                                    \[ \int_0^\pi \int_0^2 \left( r^4\cos^2\theta\sin^2\theta \right) r\,dr\,d\theta = \int_0^\pi \int_0^2 r^5\cos^2\theta\sin^2\theta\,dr\,d\theta \]
+                                </div>
+                            </div>
+
+                            <div class="step-block success-step">
+                                <span class="step-title">Adım 2: İç İntegral (\(r\)'ye göre)</span>
+                                <div class="math-box">
+                                    \[ \int_0^2 r^5\,dr = \left[ \frac{r^6}{6} \right]_0^2 = \frac{2^6}{6} - 0 = \frac{64}{6} = \frac{32}{3} \]
+                                </div>
+                            </div>
+
+                            <div class="step-block success-step">
+                                <span class="step-title">Adım 3: Dış İntegral (\(\theta\)'ya göre)</span>
+                                <p class="step-desc">Açısal integrali çözmek için trigonometrik yarım açı formülleri kullanırız:</p>
+                                <div class="math-box">
+                                    \[ \cos\theta\sin\theta = \frac{1}{2}\sin 2\theta \implies \cos^2\theta\sin^2\theta = \frac{1}{4}\sin^2 2\theta \]
+                                    \[ \sin^2 2\theta = \frac{1 - \cos 4\theta}{2} \implies \cos^2\theta\sin^2\theta = \frac{1 - \cos 4\theta}{8} \]
+                                </div>
+                                <p class="step-desc">İntegrali alalım:</p>
+                                <div class="math-box">
+                                    \[ \int_0^\pi \frac{1 - \cos 4\theta}{8}\,d\theta = \frac{1}{8} \left[ \theta - \frac{\sin 4\theta}{4} \right]_0^\pi = \frac{1}{8} (\pi - 0) = \frac{\pi}{8} \]
+                                </div>
+                            </div>
+
+                            <div class="step-block success-step">
+                                <span class="step-title">Adım 4: Değerleri Çarpma</span>
+                                <div class="math-box">
+                                    \[ I_b = \frac{32}{3} \cdot \frac{\pi}{8} = \frac{4\pi}{3} \]
+                                </div>
+                                <span class="badge-final-answer">b Şıkkı Cevabı: \(\frac{4\pi}{3}\)</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </article>
+
+        </main>
+    </div>
+
+    <!-- Scripts for Accordion functionality and active link tracking -->
+    <script>
+        // Collapsible Accordion Logic
+        document.querySelectorAll('.solution-trigger').forEach(trigger => {
+            trigger.addEventListener('click', () => {
+                const wrapper = trigger.closest('.solution-wrapper');
+                wrapper.classList.toggle('active');
+                
+                // Re-render MathJax to ensure layout matches the new size
+                if (window.MathJax) {
+                    MathJax.typesetPromise();
+                }
+            });
+        });
+
+        // Sidebar Navigation Active State Logic
+        const navItems = document.querySelectorAll('.nav-item');
+        const sections = document.querySelectorAll('.question-card');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 150)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('data-target') === current) {
+                    item.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
